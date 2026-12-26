@@ -7,3 +7,5 @@ Features: Reset, New game, Show Solution, and Change Size
 - lightsout.pl requires Wx and has a GUI.
 
 ![Lights Out screenshot](lo.png)
+
+- lo.c is terminal based and written in C 
