@@ -127,9 +127,7 @@ sub new {
     my $self = $class->SUPER::new($parent, -1, "Solution",
 				  wxDefaultPosition, [350,$SIZE*50]);
     my $panel = Wx::Panel->new($self, -1);
-    my $text = Wx::StaticText->new($panel, -1,
-				   $txt,
-				   [20, 20], [300, 120]);
+    my $text = Wx::StaticText->new($panel, -1, $txt, [20, 20], [300, 120]);
     return $self;
 }
 
@@ -153,31 +151,13 @@ use base 'Wx::Dialog';
 sub new {
     my ($class, $parent) = @_;
 
-    my $self = $class->SUPER::new(
-        $parent,
-        -1,
-        "About Lights Out",
-        wxDefaultPosition,
-        [350, 200]
-    );
+    my $self = $class->SUPER::new($parent,-1,"About Lights Out",wxDefaultPosition,[350, 200]);
 
     my $panel = Wx::Panel->new($self, -1);
 
-    Wx::StaticText->new(
-        $panel,
-        -1,
-        "Lights Out\nA puzzle game written in Perl.\nDavid Ferrone, Dec 25, 2026",
-        [20, 20],
-        [300, 100]
-    );
+    Wx::StaticText->new($panel,-1,"Lights Out\nA puzzle game written in Perl.\nDavid Ferrone, Dec 25, 2026",[20, 20],[300, 100]);
 
-    my $button = Wx::Button->new(
-        $panel,
-        wxID_OK,
-        "OK",
-        [130, 140],
-        [80, 30]
-    );
+    my $button = Wx::Button->new($panel,wxID_OK,"OK",[130, 140],[80, 30]);
     return $self;
 }
 
@@ -200,9 +180,7 @@ sub new {
     my $menubar = Wx::MenuBar->new();
     my $game_menu = Wx::Menu->new();
     $game_menu->Append(1001, "New Game\tCtrl+N");
-    #    $game_menu->AppendSeparator();
     $game_menu->Append(1002, "Reset Game\tCtrl+R");
-    #    $game_menu->AppendSeparator();
     $game_menu->Append(1003, "Show Solution\tCtrl+S");
     $game_menu->Append(1004, "Change Size");
     $game_menu->AppendSeparator();
@@ -307,10 +285,10 @@ sub reset {
 }
 
 sub click($self, $x, $y) {
-    $self->{turn}++;
     $x = int(($x - 10)/$SIDE);
     $y = int(($y - 10)/$SIDE);
     return if ($x >= $SIZE || $y >= $SIZE);
+    $self->{turn}++;
     MyGame->click($x, $y, \@A);
     drawboard($self);
     if (MyGame->check_win() == 1) { # game won
@@ -354,13 +332,7 @@ use base 'Wx::App';
 
 sub OnInit {
     my $self = shift;
-    my $frame = MyFrame->new(
-	undef,
-	-1,
-	'Lights Out!',
-	[-1,-1],
-	[420,475],
-    );
+    my $frame = MyFrame->new(undef,-1,'Lights Out!',[-1,-1],[420,475]);
     $frame->Show(1);
     return 1;
 }
