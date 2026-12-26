@@ -1,5 +1,8 @@
 #!/usr/bin/env perl
+# David Ferrone, Dec 25 2026
+
 use v5.38;
+# used for function prototype and the say feature
 use strict;
 use warnings;
 
