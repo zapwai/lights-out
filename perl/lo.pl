@@ -1,3 +1,4 @@
+# David Ferrone, Dec 24 2026
 use v5.38;
 my $SIZE = 5;
 my @A;
